@@ -1,0 +1,23 @@
+NLP to SQL Conversational System
+Ask questions about shop data in plain English. Follow-up questions work.
+Features
+Web chat (Streamlit) and terminal chat
+Read-only query enforcement
+One automatic retry when the SQL fails
+CSV download
+Setup
+pip install -r requirements.txt
+cp .env.example .env      # Windows: copy .env.example .env
+# add your Anthropic API key to .env
+Run
+streamlit run web_app.py   # web
+python app.py              # terminal
+python -m pytest           # tests
+Structure
+web_app.py, app.py: interfaces
+chat.py: conversation logic
+llm.py: question to SQL
+database.py: sample data and safe queries
+tests/: database tests
+Limits
+Generated SQL can be wrong, so check important results. Table schema and questions are sent to the API.
